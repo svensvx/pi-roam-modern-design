@@ -1,0 +1,68 @@
+// Takes a picture of the README from a running stage (`stage.ts`), as a window with round corners on nothing:
+//
+//   PORT=4778 bun run picture session     docs/session.webp, from a stage with only the plugins of this repo
+//   PORT=4778 bun run picture setup       docs/setup.webp, from a stage with OTHERS (the question cards, the to-do list)
+//
+// It needs `cwebp` (`brew install webp`): a picture without loss is smaller than a PNG, and its colors are exact.
+
+import { execFileSync } from "node:child_process";
+import { rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const PICTURES = {
+	session: { session: "Voucher is missing from the total", words: "too?", opens: ["infra"], height: 800 },
+	// The end of the chat: the window begins between the line of the calls and the card of the question.
+	setup: { session: "Rebuild the cart page", words: "Skip", opens: [], height: 832 },
+};
+
+const name = process.argv[2] ?? "";
+if (!Object.hasOwn(PICTURES, name)) throw new Error(`which picture: ${Object.keys(PICTURES).join(" or ")}?`);
+const { session, words, opens, height } = PICTURES[name as keyof typeof PICTURES];
+
+/** Opens projects of the list. The project of the session is open already. */
+const LIST = `(() => {
+	for (const fold of document.querySelectorAll('[data-coding-fold][aria-expanded="false"]'))
+		if (${JSON.stringify(opens)}.some((name) => fold.ariaLabel.endsWith(name))) fold.click();
+	document.activeElement.blur();
+})()`;
+/** The corners of a window, and a thin line around it. A `<style>` is not allowed on the page. */
+const CORNERS = `(() => {
+	const sheet = new CSSStyleSheet();
+	sheet.replaceSync(\`
+		html, body { background: transparent !important; }
+		#root { position: fixed; inset: 0; clip-path: inset(0 round 12px); }
+		body::after { position: fixed; inset: 0; z-index: 9999; border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(16 15 15 / 0.18); content: ""; pointer-events: none; }
+	\`);
+	document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+})()`;
+
+const stage = `http://127.0.0.1:${process.env.PORT ?? 4777}`;
+// Else the bar of the window says that a plugin changed. The picture waits until it does not.
+await fetch(`${stage}/apply`);
+const png = join(tmpdir(), `pi-roam-${name}.png`);
+const answer = await fetch(stage, {
+	method: "POST",
+	body: JSON.stringify({
+		steps: [
+			["open", `/at/w/{${session}}`],
+			["wait", `document.body.innerText.includes(${JSON.stringify(words)})`],
+			["pause", 800],
+			["eval", LIST],
+			["eval", CORNERS],
+			["wait", `!/plugins? changed/.test(document.body.innerText)`],
+			["pause", 800],
+		],
+		app: "buttons",
+		width: 1180,
+		height,
+		out: png,
+	}),
+});
+const said = await answer.text();
+if (said.startsWith("FAILED")) throw new Error(said);
+const webp = fileURLToPath(new URL(`../docs/${name}.webp`, import.meta.url));
+execFileSync("cwebp", ["-quiet", "-lossless", "-z", "9", png, "-o", webp]);
+rmSync(png);
+console.log(webp);

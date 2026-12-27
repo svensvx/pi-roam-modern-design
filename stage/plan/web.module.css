@@ -1,0 +1,27 @@
+/* As in `svx.claude-sub`: the figure looks like the figures of Pi Roam beside it. */
+.usage {
+	order: 1;
+	flex: none;
+	align-self: baseline;
+	padding: 0.125rem 0.375rem;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.usage:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.usage[data-level="warning"] {
+	color: var(--semantic-color-text-warning);
+}
+
+.usage[data-level="limit"] {
+	color: var(--semantic-color-text-negative);
+}

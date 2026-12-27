@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "svx.claude-sub",
+	"version": "0.0.0",
+	"title": "Plan usage (stand-in)",
+	"description": "Only for the tests and the stage: the figure that svx.claude-sub puts into the footer of the message box."
+}
