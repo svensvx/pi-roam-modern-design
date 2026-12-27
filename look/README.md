@@ -4,7 +4,7 @@ A flat, quiet look for Pi Roam. Two plain areas, one line between them, one size
 
 ## Behavior
 
-**Colors.** The look has none of its own. It takes each color from the tokens of Pi Roam, so it follows `svx.flexoki`. It also works alone, with Pi Roam's own light and dark theme.
+**Colors.** The look has none of its own. It takes each color from the tokens of Pi Roam, so it follows your light or dark theme. It also follows a plugin with other colors, such as [Flexoki Light](https://github.com/svensvx/pi-roam-flexoki).
 
 **The list.**
 - A row has only the name of the session. How long ago it was shows under the pointer.
@@ -12,6 +12,7 @@ A flat, quiet look for Pi Roam. Two plain areas, one line between them, one size
 - Each other mark is one still dot: yellow needs you, red failed, blue is unread. A session that works and needs you has only the yellow dot.
 - The yellow dot follows your inbox, for the first 25 open requests.
 - The foot has your name at the left, and small list, inbox, things and settings at the right.
+- In the desktop app the list is at least as wide as the controls at the top left of the window.
 - A width that a person dragged stays.
 
 **The head.** The chat tab has the name of the session. In the desktop app the tabs stand in the bar of the window. In a window that is too narrow, they stand in a row of their own.

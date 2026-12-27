@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "svx.look",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"title": "Look",
 	"description": "A flat, quiet look for Pi Roam: a plain list, a calm chat, a one-line message box, and Inter as the font.",
 	"icon": "draw"

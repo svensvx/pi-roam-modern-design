@@ -1,8 +1,0 @@
-{
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-	"name": "svx.flexoki",
-	"version": "0.1.0",
-	"title": "Flexoki Light",
-	"description": "The colors of Flexoki Light on each page of Pi Roam, always in the light theme.",
-	"icon": "draw"
-}

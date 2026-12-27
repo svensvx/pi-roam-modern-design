@@ -3,40 +3,15 @@
 //
 // `appWindow` gives the script that plays the app's side of the bridge before the first paint: it answers the `hello` of
 // the page with where its buttons are. `window.__app.ask(x, y)` asks the page what is under the pointer there: a box
-// (the page's control) or `null` (the window drags). `buttons: true` also draws the buttons, for the pictures.
+// (the page's control) or `null` (the window drags).
 
-/** Where the page may draw in the top bar: after the window's own buttons, Back, Forward and Home. */
-export const APP_AREA = { x: 196, y: 0, height: 44, right: 12 };
+/**
+ * Where the page may draw in the top bar. The app has its own controls before it: the three buttons of the window, a
+ * capsule with Back and Forward, and one with the name of the Pi. With the name "default" they end at about 307 px.
+ */
+export const APP_AREA = { x: 316, y: 0, height: 44, right: 12 };
 
-/** Draws the buttons that the app lays over the page: only for a picture. */
-export function windowButtons(
-	area: { readonly x: number; readonly y: number; readonly height: number } = APP_AREA,
-): string {
-	const middle = area.height / 2;
-	const lights = ["#ff5f57", "#febc2e", "#28c840"]
-		.map((color, at) => `<circle cx="${22 + at * 22}" cy="${middle}" r="7" fill="${color}"/>`)
-		.join("");
-	const line = (path: string) =>
-		`<path d="${path}" fill="none" stroke="#6f6e69" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-	const drawn = `<svg width="${area.x}" height="${area.height}">${lights}${line(`M106 ${middle - 5}l-5 5 5 5`)}${line(
-		`M133 ${middle - 5}l5 5-5 5`,
-	)}${line(`M164 ${middle - 1}l7-5.5 7 5.5M166 ${middle - 2}v7h10v-7`)}</svg>`;
-	return `document.addEventListener("DOMContentLoaded", () => {
-		const native = document.createElement("div");
-		native.setAttribute("aria-hidden", "true");
-		Object.assign(native.style, { position: "fixed", left: "0", top: "${area.y}px", zIndex: "9999", pointerEvents: "none" });
-		native.innerHTML = ${JSON.stringify(drawn)};
-		document.documentElement.append(native);
-	});`;
-}
-
-export function appWindow({
-	area = APP_AREA,
-	buttons = false,
-}: {
-	readonly area?: typeof APP_AREA | undefined;
-	readonly buttons?: boolean;
-} = {}): string {
+export function appWindow({ area = APP_AREA }: { readonly area?: typeof APP_AREA | undefined } = {}): string {
 	return `(() => {
 	if (location.protocol === "about:" || window.top !== window) return;
 	const area = ${JSON.stringify(area)};
@@ -72,6 +47,5 @@ export function appWindow({
 				send({ kind: "pointer", ask, at: { x, y } });
 			}),
 	};
-	${buttons ? windowButtons(area) : ""}
 })();`;
 }

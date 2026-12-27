@@ -1,13 +1,12 @@
 {
 	"name": "pi-roam-modern-design",
-	"version": "0.1.0",
-	"description": "A flat, quiet design for Pi Roam as two plugins: the look, and the Flexoki Light colors.",
+	"version": "0.2.0",
+	"description": "A flat, quiet look for Pi Roam: a plain list, a calm chat, a one-line message box, and Inter as the font.",
 	"keywords": [
 		"pi-roam",
 		"pi-roam-plugin",
 		"theme",
-		"design",
-		"flexoki"
+		"design"
 	],
 	"homepage": "https://github.com/svensvx/pi-roam-modern-design#readme",
 	"bugs": "https://github.com/svensvx/pi-roam-modern-design/issues",
@@ -20,7 +19,6 @@
 	"type": "module",
 	"chord": {
 		"plugins": [
-			"flexoki",
 			"look"
 		]
 	},

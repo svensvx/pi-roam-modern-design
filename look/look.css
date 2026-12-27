@@ -4,8 +4,8 @@
  * Rules for an edit:
  * - A token first. A rule on a `data-*` name or a role only where no token reaches. Never a class name: Pi Roam hashes
  *   them. `test/names.test.ts` names each token and each `data-*` name that a new Pi Roam no longer has.
- * - No color of its own. Each color comes from a token, so the look follows Flexoki, and also Pi's own light and dark
- *   theme. The colors are in `flexoki/colors.ts`.
+ * - No color of its own. Each color comes from a token, so the look follows Pi's own light and dark theme, and
+ *   also a plugin with other colors, such as `svx.flexoki` (https://github.com/svensvx/pi-roam-flexoki).
  * - All rules are inside `:root:root:root:root`. So they win over the rules of Pi Roam's plugins, without `!important`.
  * - Sizes in rem, so the text size in the settings still works.
  * - The parts that the look draws itself have their styles in a module beside them (`footer.module.css`). */
@@ -134,9 +134,10 @@
 	& [data-coding-sidebar] {
 		border-inline-end: 1px solid var(--look-edge);
 	}
-	/* The width comes from the page once a person drags the splitter (`--rail-width` in the style of the element). */
+	/* The width comes from the page once a person drags the splitter (`--rail-width` in the style of the element). In the
+	 * desktop app the list ends after the controls of the window, so that its line does not cross them. */
 	& [data-coding-sidebar]:not([data-collapsed]) {
-		--rail-width: 17.9375rem;
+		--rail-width: clamp(17.9375rem, var(--titlebar-area-x, 0px), 22.5rem);
 		padding-block-end: 0;
 	}
 	/* The small list is narrower than the buttons of the window. So they stand in the head, which goes over the list. */

@@ -1,8 +1,10 @@
 // The look in a real browser: the font, the list, the message box and its row, requests, the keyboard, contrast, and the
 // one row at the top of the desktop app.
-// It runs only when asked: `PI_ROAM_BROWSER_TESTS=1 CHROMIUM_BIN=<chromium> bun run test`.
+// It runs only when asked: `PI_ROAM_BROWSER_TESTS=1 CHROMIUM_BIN=<chromium> bun run test`. It takes the colors of Pi Roam.
+// `OTHERS=<folder of a plugin>` tests the look together with that plugin, such as other colors.
 
 import assert from "node:assert/strict";
+import { resolve } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { BACKGROUND_CONTEXT as context, type EpochMs, Question } from "@earendil-works/pi-roam/v1";
@@ -24,7 +26,11 @@ import { WEAK_TEXTS, type Weak } from "./audit.ts";
 import { LAST_WORDS, makeWorld, type World } from "./world.ts";
 
 const LOOK = fileURLToPath(new URL("../", import.meta.url));
-const FLEXOKI = fileURLToPath(new URL("../../flexoki/", import.meta.url));
+/** Plugins beside the look, with a colon between two, as in `stage/stage.ts`. */
+const OTHERS = (process.env.OTHERS ?? "")
+	.split(":")
+	.filter((folder) => folder !== "")
+	.map((folder) => resolve(folder));
 /** A stand-in for the figure of `svx.claude-sub`. */
 const PLAN = fileURLToPath(new URL("../../stage/plan/", import.meta.url));
 
@@ -119,7 +125,7 @@ const FREE = { underButtons: [], covered: [] };
 describe("the look", { skip: BROWSER_SKIP }, () => {
 	let stand: Stage;
 	before(async () => {
-		stand = await stage([FLEXOKI, LOOK, PLAN]);
+		stand = await stage([...OTHERS, LOOK, PLAN]);
 	});
 	after(() => stand?.page.close(context));
 
@@ -506,8 +512,8 @@ describe("the one row at the top of the desktop app", { skip: BROWSER_SKIP }, ()
 	const top = () => stand.ask<Top>(TOP);
 
 	before(async () => {
-		stand = await stage([FLEXOKI, LOOK]);
-		await app(appWindow({ buttons: true }));
+		stand = await stage([...OTHERS, LOOK]);
+		await app(appWindow());
 		await stand.width(1360);
 		await stand.open("voucher", LAST_WORDS);
 	});
@@ -516,6 +522,11 @@ describe("the one row at the top of the desktop app", { skip: BROWSER_SKIP }, ()
 	it("has the tabs in the bar", async () => {
 		assert.deepEqual(await top(), { bar: "row", tabs: "up", pane: 44, ...FREE });
 		await stand.browser.screenshot(`${SHOTS}/look-app-session.png`);
+	});
+
+	it("has a list that ends after the controls of the window", async () => {
+		const list = `document.querySelector("[data-coding-sidebar]").getBoundingClientRect().right`;
+		assert.equal(await stand.ask(list), APP_AREA.x);
 	});
 
 	it("has them there with panes side by side and with a small list", async () => {
@@ -596,7 +607,7 @@ describe("the one row at the top of the desktop app", { skip: BROWSER_SKIP }, ()
 
 	it("goes back to two rows if a new Pi Roam changes a part", async () => {
 		// As if the list no longer kept the height of the row free.
-		await app(`${appWindow({ buttons: true })}
+		await app(`${appWindow()}
 			const changed = new CSSStyleSheet();
 			changed.replaceSync(":root:root:root:root:root [data-coding-title-row] { block-size: 0 !important }");
 			document.adoptedStyleSheets = [changed];`);
@@ -614,7 +625,7 @@ describe("the one row at the top of the desktop app", { skip: BROWSER_SKIP }, ()
 	});
 });
 
-describe("the look without Flexoki", { skip: BROWSER_SKIP }, () => {
+describe("the look alone", { skip: BROWSER_SKIP }, () => {
 	for (const scheme of ["light", "dark"] as const)
 		it(`works with Pi Roam's own ${scheme} colors`, async () => {
 			const { page, ask, open, browser } = await stage([LOOK], scheme);

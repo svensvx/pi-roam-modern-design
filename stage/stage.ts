@@ -1,16 +1,17 @@
 // The stage: a test server of Pi Roam with an invented world and the plugins of this repo, for pictures and as a preview.
 // It stays up and does what a request asks, so that a rule can change without a new start:
 //
-//   PLUGINS=flexoki,look PORT=4778 CHROMIUM_BIN=<chromium> bun run stage
+//   PORT=4778 CHROMIUM_BIN=<chromium> bun run stage
 //   curl -d '{"steps":[["open","/"],["click","[data-coding-new]"]],"out":"/tmp/x/new.png"}' localhost:4778
 //   curl localhost:4778/apply    after an edit of a plugin
 //   curl localhost:4778/stop
 //
-// `PLUGINS=flexoki` is Pi Roam without the look, and `PLUGINS=` is Pi Roam as it comes. `OTHERS` names the folders of
-// more plugins, with a colon between two. The world has sessions for the question cards and the to-do list of
-// https://github.com/svensvx/pi-roam-plugins:
+// It has all plugins of this repo. `PLUGINS=look` takes only that one, and `PLUGINS=` is Pi Roam as it comes. `OTHERS`
+// names the folders of more plugins, with a colon between two: the colors of https://github.com/svensvx/pi-roam-flexoki,
+// and the question cards and the to-do list of https://github.com/svensvx/pi-roam-plugins. The world has sessions for
+// these two.
 //
-//   OTHERS=../pi-roam-plugins/ask:../pi-roam-plugins/todo bun run stage
+//   OTHERS=../pi-roam-flexoki/flexoki:../pi-roam-plugins/ask:../pi-roam-plugins/todo bun run stage
 //
 // With `PREVIEW=1` it is a page for a person: it prints its address, and a browser on this computer is signed in there
 // as the invented person. It listens only on 127.0.0.1 and has nothing of a real Pi.
@@ -123,7 +124,8 @@ export default defineFacet((_host, self) => {
 }
 if (preview) writeSignIn("");
 
-const own = (process.env.PLUGINS ?? "flexoki,look").split(",").filter((name) => name !== "");
+const ours: { chord: { plugins: string[] } } = JSON.parse(readFileSync(join(REPO, "package.json"), "utf8"));
+const own = process.env.PLUGINS?.split(",").filter((name) => name !== "") ?? ours.chord.plugins;
 const plugins = [...own.map((name) => join(REPO, name)), ...others, ...(preview ? [signInPlugin] : []), provider];
 const page = await openPage(
 	{
@@ -168,8 +170,8 @@ type Order = {
 	readonly width?: number;
 	readonly height?: number;
 	readonly scale?: number;
-	/** The window of the desktop app: its buttons drawn, or only its bridge. */
-	readonly app?: "buttons" | "bridge";
+	/** As in the window of the desktop app, which has its own controls over the page. The stage does not draw them. */
+	readonly app?: boolean;
 	/** Only this part of the window: x, y, width and height. */
 	readonly clip?: readonly [number, number, number, number];
 	/** The file of the picture; none: only the answers of the `eval` steps. */
@@ -274,7 +276,7 @@ async function shoot(path: string, part: Order["clip"]): Promise<void> {
 }
 
 async function take(order: Order): Promise<unknown> {
-	await inject(order.app === undefined ? undefined : appWindow({ buttons: order.app === "buttons" }));
+	await inject(order.app === true ? appWindow() : undefined);
 	await resize(order);
 	const said: unknown[] = [];
 	for (const step of order.steps ?? []) {
