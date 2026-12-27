@@ -36,8 +36,8 @@ curl localhost:4778/stop
 The pictures of the README come from a stage. They need `cwebp` (`brew install webp`). Look at each one in full size:
 
 ```sh
-PORT=4778 bun run picture session                           # docs/session.webp: only the plugins of this repository
-PORT=4778 bun run picture setup                             # docs/setup.webp: a stage with OTHERS, see stage/stage.ts
+PORT=4778 bun run picture session                           # docs/session.webp: a stage with PLUGINS=look, no Flexoki colors
+PORT=4778 bun run picture setup                             # docs/setup.webp: a stage with both plugins and OTHERS, see stage/stage.ts
 ```
 
 ## Layout

@@ -1,10 +1,12 @@
 # Modern Design for Pi Roam
 
-Two plugins that give [Pi Roam](https://pi.dev/roam) a flat, quiet design: a plain list, a calm chat, a one-line message box, and warm paper colors.
+Two plugins for [Pi Roam](https://pi.dev/roam): a flat, quiet look with a plain list, a calm chat and a one-line message box, and warm paper colors that you can turn off.
 
-![Pi Roam with the design: the list of sessions at the left, a chat with a finished fix at the right, and the message box below it](docs/session.webp)
+![Pi Roam with the look, in its own light colors: the list of sessions at the left, a chat with a finished fix at the right, and the message box below it](docs/session.webp)
 
-**The colors are [Flexoki Light](https://stephango.com/flexoki) by Steph Ango.** They are a plugin of their own, so you can also take the look without them.
+*The look with Pi Roam's own colors, in the light theme.*
+
+**After the installation, the warm colors of [Flexoki Light](https://stephango.com/flexoki) by Steph Ango are on.** [The second picture](#the-whole-setup) shows them. They are a plugin of their own: turn it off to get the colors of the picture above.
 
 This is an independent project. Earendil makes Pi Roam. It did not make this design and does not endorse it.
 
@@ -18,7 +20,9 @@ On the Plugins page of your Pi, choose **Add plugin** and enter:
 https://github.com/svensvx/pi-roam-modern-design
 ```
 
-Then reload the page.
+The installation takes up to a minute. Then reload the page.
+
+If it stops with `installing its dependencies failed`: install Node.js with npm, restart Pi, and add the plugin again.
 
 ## The two plugins
 
@@ -54,7 +58,7 @@ This design is one of three repositories that I made for Pi Roam. Add each addre
 
 ![A chat with a question that has three options and a preview, and below it a to-do list of six steps](docs/setup.webp)
 
-*The design together with a question card and the to-do list of pi-roam-plugins.*
+*The design with the Flexoki Light colors, together with a question card and the to-do list of pi-roam-plugins.*
 
 I also use two plugins **by other people**:
 
