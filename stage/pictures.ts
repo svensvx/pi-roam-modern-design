@@ -41,13 +41,17 @@ const LIST = `(() => {
 		if (${JSON.stringify(opens)}.some((name) => fold.ariaLabel.endsWith(name))) fold.click();
 	document.activeElement.blur();
 })()`;
-/** The corners of a window, and a thin line around it. A `<style>` is not allowed on the page. */
+/**
+ * The corners of a window, and a thin line around it. `app-window.ts` draws Back, Forward and Home in a fixed gray: here
+ * they get the gray of the page. A `<style>` is not allowed on the page.
+ */
 const CORNERS = `(() => {
 	const sheet = new CSSStyleSheet();
 	sheet.replaceSync(\`
 		html, body { background: transparent !important; }
 		#root { position: fixed; inset: 0; clip-path: inset(0 round 12px); }
 		body::after { position: fixed; inset: 0; z-index: 9999; border-radius: 12px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primitive-color-black) 18%, transparent); content: ""; pointer-events: none; }
+		html > div > svg path { stroke: var(--primitive-color-graphite-600); }
 	\`);
 	document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 })()`;
