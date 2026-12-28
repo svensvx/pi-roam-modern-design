@@ -36,14 +36,13 @@ If it stops with `installing its dependencies failed`: install Node.js with npm,
 
 ## The whole setup
 
-This design is one of four repositories that I made for Pi Roam. Add each address in the same way with **Add plugin**:
+This design is one of three repositories that I made for Pi Roam. Add each address in the same way with **Add plugin**:
 
 | Address | What you get |
 | --- | --- |
 | https://github.com/svensvx/pi-roam-modern-design | This repository: the look. |
 | https://github.com/svensvx/pi-roam-flexoki | The warm colors of [Flexoki Light](https://stephango.com/flexoki) by Steph Ango. The page is then always light. |
 | https://github.com/svensvx/pi-roam-plugins | Question cards, a to-do list and a web search for your agents. The web search needs your own key of DeepSeek, Exa or both. |
-| https://github.com/svensvx/pi-roam-claude-sub | The Claude models of your Claude Pro or Max plan. It needs Claude Code. |
 
 ![A chat with a question that has three options and a preview, and below it a to-do list of six steps](docs/setup.webp)
 

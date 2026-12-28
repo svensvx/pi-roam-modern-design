@@ -32,7 +32,7 @@ A flat, quiet look for Pi Roam. Two plain areas, one line between them, one size
 | Model and thinking level | Without the name of the provider | opens the lists of Pi Roam |
 | Meter | How full the context is, without a figure | opens a popover: context, cache, cost, plan usage |
 
-The plan usage comes from the plugin [Claude Subscription](https://github.com/svensvx/pi-roam-claude-sub), if it is there. Its figure comes back into the row when the plan is near a limit. The meter gets the warning colors of Pi Roam.
+The plan usage comes from another plugin, if one shows it there. Its figure comes back into the row when the plan is near a limit. The meter gets the warning colors of Pi Roam.
 
 The branch is read when the box appears, at the end of a run, and when you come back to the page. Nothing polls.
 
