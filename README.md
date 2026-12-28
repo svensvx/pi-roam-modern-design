@@ -18,9 +18,9 @@ To go back, turn **Look** off on the same page and reload. [look/README.md](look
 
 ## My setup
 
-![The look with a question card and a to-do list](docs/setup.webp)
+![The look with the Flexoki colors, a question card and a to-do list](docs/setup.webp)
 
-- [pi-roam-flexoki](https://github.com/svensvx/pi-roam-flexoki): the warm colors of Flexoki Light
+- [pi-roam-flexoki](https://github.com/svensvx/pi-roam-flexoki): the colors
 - [pi-roam-plugins](https://github.com/svensvx/pi-roam-plugins): question cards, a to-do list and web search
 - [pi-roam-browser](https://github.com/badlogic/pi-roam-browser) by badlogic and Roland Kakonyi: a browser beside the chat
 - [pi-roam-coordinator](https://github.com/badlogic/pi-roam-coordinator) by badlogic: one chat that splits work into threads
