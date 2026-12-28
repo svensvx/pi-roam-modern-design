@@ -39,7 +39,7 @@ The pictures come from a stage, as the page in a browser. They show only what Pi
 | Picture | The stage | The command |
 | --- | --- | --- |
 | `docs/session.webp` | `PLUGINS=look` | `bun run picture session` |
-| `docs/setup.webp` | `PLUGINS=look OTHERS=../pi-roam-flexoki/flexoki:../pi-roam-plugins/ask:../pi-roam-plugins/todo` | `bun run picture setup` |
+| `docs/setup.webp` | `PLUGINS=look OTHERS=../pi-roam-plugins/ask:../pi-roam-plugins/todo` | `bun run picture setup` |
 | `colors.webp` of pi-roam-flexoki | `PLUGINS= OTHERS=../pi-roam-flexoki/flexoki` | `OUT=../pi-roam-flexoki/docs bun run picture colors` |
 | `with-modern-design.webp` of pi-roam-flexoki | `PLUGINS=look OTHERS=../pi-roam-flexoki/flexoki` | `OUT=../pi-roam-flexoki/docs bun run picture with-modern-design` |
 

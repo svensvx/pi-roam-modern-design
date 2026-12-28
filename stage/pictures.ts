@@ -2,7 +2,7 @@
 // The names are the names of the files:
 //
 //   PORT=4778 bun run picture session               the look alone
-//   PORT=4778 bun run picture setup                 the look, the colors, the question cards and the to-do list
+//   PORT=4778 bun run picture setup                 the look, the question cards and the to-do list
 //
 // and for the README of https://github.com/svensvx/pi-roam-flexoki, with `OUT=../pi-roam-flexoki/docs`:
 //
@@ -22,7 +22,7 @@ const VOUCHER = { session: "Voucher is missing from the total", words: "too?", o
 const PICTURES = {
 	session: { ...VOUCHER, look: true, colors: false },
 	// The end of the chat: the window begins between the line of the calls and the card of the question.
-	setup: { session: "Rebuild the cart page", words: "Skip", opens: [], height: 832, look: true, colors: true },
+	setup: { session: "Rebuild the cart page", words: "Skip", opens: [], height: 832, look: true, colors: false },
 	// The shapes of Pi Roam need more room for the same chat.
 	colors: { ...VOUCHER, height: 940, look: false, colors: true },
 	"with-modern-design": { ...VOUCHER, look: true, colors: true },
